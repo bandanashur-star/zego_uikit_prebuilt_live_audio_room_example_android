@@ -1,8 +1,10 @@
 package com.zegocloud.uikit.prebuilt.liveaudioroomexample;
 
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.Random;
 
@@ -16,30 +18,36 @@ public class MainActivity extends AppCompatActivity {
         long appID = 737737347L;
         String appSign = "14e4ff64790015e93dffb5585894b4f986d012d451f01d68f51966a82319ebb8";
 
-        String userID = generateUserID();
-        String userName = userID + "_Name";
-        String roomID = "test_room_id";
+        EditText etUserName = findViewById(R.id.et_user_name);
+        EditText etRoomID = findViewById(R.id.et_room_id);
+        Button btnCreateRoom = findViewById(R.id.btn_create_room);
+        Button btnJoinRoom = findViewById(R.id.btn_join_room);
 
-        findViewById(R.id.start_live).setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, LiveAudioRoomActivity.class);
-            intent.putExtra("host", true);
-            intent.putExtra("roomID", roomID);
-            intent.putExtra("appID", appID);
-            intent.putExtra("appSign", appSign);
-            intent.putExtra("userID", userID);
-            intent.putExtra("userName", userName);
-            startActivity(intent);
-        });
-        findViewById(R.id.watch_live).setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, LiveAudioRoomActivity.class);
-            intent.putExtra("host", false);
-            intent.putExtra("roomID", roomID);
-            intent.putExtra("appID", appID);
-            intent.putExtra("appSign", appSign);
-            intent.putExtra("userID", userID);
-            intent.putExtra("userName", userName);
-            startActivity(intent);
-        });
+        btnCreateRoom.setOnClickListener(v -> startMidParty(etUserName, etRoomID, appID, appSign, true));
+        btnJoinRoom.setOnClickListener(v -> startMidParty(etUserName, etRoomID, appID, appSign, false));
+    }
+
+    private void startMidParty(EditText etUserName, EditText etRoomID, long appID, String appSign, boolean isHost) {
+        String userID = generateUserID();
+        String userName = etUserName.getText().toString().trim();
+        String roomID = etRoomID.getText().toString().trim();
+
+        if (userName.isEmpty()) {
+            userName = "Gamer_" + userID;
+        }
+        if (roomID.isEmpty()) {
+            Toast.makeText(this, "Please enter a Room ID!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Intent intent = new Intent(MainActivity.this, LiveAudioRoomActivity.class);
+        intent.putExtra("host", isHost);
+        intent.putExtra("roomID", roomID);
+        intent.putExtra("appID", appID);
+        intent.putExtra("appSign", appSign);
+        intent.putExtra("userID", userID);
+        intent.putExtra("userName", userName);
+        startActivity(intent);
     }
 
     private String generateUserID() {
