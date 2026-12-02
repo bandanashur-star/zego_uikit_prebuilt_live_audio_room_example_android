@@ -13,8 +13,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        long appID = ;
-        String appSign = "";
+        long appID = 737737347L;
+        String appSign = "14e4ff64790015e93dffb5585894b4f986d012d451f01d68f51966a82319ebb8";
 
         String userID = generateUserID();
         String userName = userID + "_Name";
